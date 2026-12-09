@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import { materias } from '../data/estudar'
+import { useLocalState } from '../lib/useLocalState'
 
 const LETRAS = ['A', 'B', 'C', 'D', 'E']
 
 export default function Estudar() {
+  const [feitas, setFeitas] = useLocalState<string[]>('radar:questoes-feitas', [])
   const [aberta, setAberta] = useState<string | null>('lei-13022')
 
   return (
@@ -43,10 +45,26 @@ export default function Estudar() {
                     ))}
                   </ul>
 
-                  <h4>Questões de fixação</h4>
+                  <h4>
+                    Questões de fixação{' '}
+                    <span className="muted">
+                      · {m.questoes.filter((q) => feitas.includes(`${m.id}:${q.numero}`)).length}/{m.questoes.length} feitas
+                    </span>
+                  </h4>
                   <ol className="lista-questoes">
                     {m.questoes.map((q) => (
                       <li key={q.numero}>
+                        <label className="feita">
+                          <input
+                            type="checkbox"
+                            checked={feitas.includes(`${m.id}:${q.numero}`)}
+                            onChange={() => {
+                              const k = `${m.id}:${q.numero}`
+                              setFeitas(feitas.includes(k) ? feitas.filter((x) => x !== k) : [...feitas, k])
+                            }}
+                          />{' '}
+                          feita
+                        </label>
                         <p className="enunciado">{q.enunciado}</p>
                         <ol className="alternativas" type="A">
                           {q.alternativas.map((alt, i) => (

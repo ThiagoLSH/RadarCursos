@@ -1,10 +1,28 @@
+import { useLocalState, hojeISO, calcularStreak } from '../lib/useLocalState'
 import { alvo, cicloSemanal, marcos, missao1, taf } from '../data/plano'
 
 const LETRAS = ['A', 'B', 'C', 'D', 'E']
 
 export default function Plano() {
+  const [dias, setDias] = useLocalState<string[]>('radar:dias-estudados', [])
+  const hoje = hojeISO()
+  const feito = dias.includes(hoje)
+  const streak = calcularStreak(dias)
+  const semana = dias.filter((d) => Date.now() - new Date(d + 'T12:00').getTime() < 7 * 86_400_000).length
+  const toggle = () => setDias(feito ? dias.filter((d) => d !== hoje) : [...dias, hoje])
+
   return (
     <section>
+      <div className="glass progresso">
+        <div>
+          <h3>🔥 {streak} {streak === 1 ? 'dia' : 'dias'} seguidos</h3>
+          <p className="muted">{semana}/7 dias estudados nesta semana · {dias.length} no total</p>
+        </div>
+        <button className={feito ? 'btn btn-sec' : 'btn'} onClick={toggle}>
+          {feito ? '✅ Estudei hoje (desfazer)' : 'Marcar: estudei hoje'}
+        </button>
+      </div>
+
       <div className="glass destaque">
         <span className="tag">🎯 {alvo.concurso}</span>
         <h2>Plano de estudos — 2h/dia, do zero</h2>

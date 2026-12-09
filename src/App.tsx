@@ -1,4 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import Landing from './components/Landing'
+import { reenviarLeadsPendentes } from './lib/supabase'
 import Radar from './components/Radar'
 import Plano from './components/Plano'
 import Estudar from './components/Estudar'
@@ -15,6 +17,23 @@ const ABAS: Array<{ id: Aba; rotulo: string; descricao: string }> = [
 ]
 
 export default function App() {
+  const [naApp, setNaApp] = useState(location.hash.startsWith('#/app'))
+  useEffect(() => {
+    const f = () => setNaApp(location.hash.startsWith('#/app'))
+    window.addEventListener('hashchange', f)
+    reenviarLeadsPendentes()
+    return () => window.removeEventListener('hashchange', f)
+  }, [])
+  if (!naApp)
+    return (
+      <div className="app">
+        <Landing />
+      </div>
+    )
+  return <Painel />
+}
+
+function Painel() {
   const [aba, setAba] = useState<Aba>('radar')
   const abaAtual = ABAS.find((a) => a.id === aba)!
 
@@ -28,6 +47,7 @@ export default function App() {
             curso
           </p>
         </div>
+        <a className="versao" href="#/">← Página do curso</a>
         <span className="versao">v0.1 · verificado em {atualizadoEm}</span>
       </header>
 
