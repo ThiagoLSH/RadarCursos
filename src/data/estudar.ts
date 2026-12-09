@@ -315,6 +315,131 @@ export const materias: Materia[] = [
       'Sequências numéricas',
       'Problemas com frações',
     ],
+    fonte:
+      'Conteúdo original. Os temas seguem o que se repete em editais de GCM e Polícia Penal (razão, proporção, porcentagem, juros, conjuntos, lógica, contagem). Conjuntos, sequências, lógica e contagem variam por banca: confirmar no edital.',
+    licoes: [
+      {
+        titulo: '1. Porcentagem',
+        explicacao: 'Porcentagem é uma fração de denominador 100. Resolva sempre transformando em número decimal.',
+        regras: [
+          'x% de N = (x ÷ 100) × N. Ex.: 20% de 150 = 0,20 × 150 = 30.',
+          'Aumento de x%: multiplique por (1 + x/100). Desconto de x%: multiplique por (1 − x/100).',
+          'Aumentos e descontos sucessivos se MULTIPLICAM, não se somam.',
+          'Frações úteis: 1/2 = 50%, 1/4 = 25%, 1/5 = 20%, 1/8 = 12,5%, 3/4 = 75%.',
+          'Diferença de percentuais é em "pontos percentuais" (de 10% para 15% = +5 pontos, mas +50% de aumento relativo).',
+        ],
+        exemplos: ['✔ Aumento de 10% e depois desconto de 10%: × 1,10 × 0,90 = × 0,99 (fica 1% abaixo).'],
+        pegadinha: 'Descobrir sobre QUAL valor a porcentagem incide (a base). Descontar 10% de um preço já aumentado não volta ao preço original.',
+      },
+      {
+        titulo: '2. Razão e proporção',
+        explicacao: 'Razão é a divisão de duas grandezas (a/b). Proporção é a igualdade entre duas razões (a/b = c/d).',
+        regras: [
+          'Propriedade fundamental: a/b = c/d ⇒ a × d = b × c (multiplicação cruzada).',
+          'Grandezas diretamente proporcionais: quando uma dobra, a outra dobra (a razão é constante).',
+          'Grandezas inversamente proporcionais: quando uma dobra, a outra cai pela metade (o produto é constante).',
+          'Divisão proporcional: para dividir 120 em partes proporcionais a 2 e 3, some as partes (5), 120 ÷ 5 = 24, e multiplique: 48 e 72.',
+        ],
+        pegadinha: 'Escrever a razão na ordem trocada. "A razão entre guardas e viaturas" é guardas ÷ viaturas, nessa ordem.',
+      },
+      {
+        titulo: '3. Regra de três',
+        explicacao: 'Método para achar um valor quando você conhece três e tem relação de proporção.',
+        regras: [
+          'Monte a tabela com as grandezas em colunas e marque a incógnita (x).',
+          'Direta (as duas crescem juntas): multiplicação cruzada. Ex.: 12 km em 1,5 h; em 2,5 h → 20 km.',
+          'Inversa (uma cresce, a outra diminui): inverta uma razão. Ex.: 4 guardas fazem o serviço em 6 dias; 3 guardas → 8 dias.',
+          'Composta: compare CADA grandeza com a da incógnita, separadamente, e multiplique as razões.',
+        ],
+        exemplos: ['✔ 3 guardas fazem 6 rondas em 2 dias. 6 guardas fazem 12 rondas em: 2 × (3/6) × (12/6) = 2 dias.'],
+        pegadinha: 'Identificar errado se é direta ou inversa. Teste: "mais disso, mais ou menos daquilo?"',
+      },
+      {
+        titulo: '4. Frações e números racionais',
+        explicacao: 'Fração é parte de um todo. Em prova, aparece como "fração de uma quantidade" e "o que sobra".',
+        regras: [
+          'Fração de uma quantidade: 2/3 de 60 = (2 × 60) ÷ 3 = 40.',
+          'O que resta: 1 − fração. Se 2/3 já fizeram o TAF, falta 1/3.',
+          'Somar e subtrair: tire o MMC dos denominadores. Multiplicar: numerador com numerador, denominador com denominador.',
+          'Dividir: multiplique pela inversa da segunda.',
+          'Para comparar frações, converta para decimal ou iguale os denominadores.',
+        ],
+        pegadinha: 'Fração "da parte restante": quando o enunciado diz "metade do que sobrou", a base já mudou.',
+      },
+      {
+        titulo: '5. Juros simples e compostos',
+        explicacao: 'Juros são o "aluguel" do dinheiro. Simples incidem só sobre o capital; compostos incidem também sobre os juros anteriores.',
+        regras: [
+          'Juros simples: J = C × i × t. Montante: M = C + J.',
+          'Taxa e tempo precisam estar na mesma unidade (taxa ao mês, tempo em meses).',
+          'Juros compostos: M = C × (1 + i)^t.',
+          'Ex.: C = 1.000, i = 2% ao mês, t = 6 meses (simples): J = 1.000 × 0,02 × 6 = 120.',
+          'Ex.: C = 1.000, i = 10% ao ano, 2 anos (compostos): M = 1.000 × 1,10² = 1.210.',
+        ],
+        pegadinha: 'Misturar unidades (taxa anual com tempo em meses). Converta antes de calcular.',
+      },
+      {
+        titulo: '6. Conjuntos',
+        explicacao: 'Questões de "quantos fazem A, quantos fazem B, quantos fazem os dois".',
+        regras: [
+          'União: n(A ∪ B) = n(A) + n(B) − n(A ∩ B). Subtrai-se a interseção para não contar duas vezes.',
+          'Comece pelo diagrama de Venn: preencha SEMPRE a interseção primeiro, depois as partes exclusivas.',
+          '"Apenas A" = n(A) − n(A ∩ B).',
+          '"Nenhum dos dois" = total − n(A ∪ B).',
+        ],
+        exemplos: ['✔ 30 fazem inglês, 20 espanhol, 10 os dois: 30 + 20 − 10 = 40 fazem pelo menos um.'],
+      },
+      {
+        titulo: '7. Sequências e padrões',
+        explicacao: 'Descubra a regra que gera os números e aplique ao termo pedido.',
+        regras: [
+          'Progressão aritmética (PA): soma-se sempre o mesmo valor r. Termo geral: an = a1 + (n − 1) × r.',
+          'Progressão geométrica (PG): multiplica-se sempre pelo mesmo valor q.',
+          'Ex.: 3, 7, 11, 15… é PA de razão 4; o 10º termo é 3 + 9 × 4 = 39.',
+          'Padrões comuns: quadrados (1, 4, 9, 16), Fibonacci (cada termo é a soma dos dois anteriores), alternância entre duas regras.',
+        ],
+        pegadinha: 'Teste na ordem: diferença constante (PA) → razão constante (PG) → soma dos anteriores → duas sequências intercaladas.',
+      },
+      {
+        titulo: '8. Lógica proposicional',
+        explicacao: 'Proposição é frase declarativa que pode ser verdadeira (V) ou falsa (F). Conectivos ligam proposições.',
+        regras: [
+          '"E" (p ∧ q): só é verdadeiro se as duas forem verdadeiras.',
+          '"Ou" (p ∨ q): só é falso se as duas forem falsas (ou inclusivo).',
+          '"Se p, então q" (p → q): só é FALSO quando p é V e q é F.',
+          '"Se e somente se" (p ↔ q): verdadeiro quando as duas têm o mesmo valor.',
+          'Negação de "e": nega-se cada parte e troca-se por "ou". Negação de "ou": nega-se cada parte e troca-se por "e".',
+          'Negação de "se p então q": "p e não q".',
+          'Equivalências do condicional: p → q ≡ (não q) → (não p) ≡ (não p) ou q.',
+        ],
+        pegadinha: 'A recíproca (q → p) e a inversa (não p → não q) NÃO são equivalentes à original. Só a contrapositiva é.',
+      },
+      {
+        titulo: '9. Quantificadores e diagramas lógicos',
+        explicacao: 'Frases com "todo", "nenhum" e "algum" são resolvidas com diagramas.',
+        regras: [
+          'Todo A é B: o conjunto A está inteiramente dentro de B.',
+          'Nenhum A é B: os conjuntos não se tocam.',
+          'Algum A é B: existe pelo menos um elemento em comum ("algum" inclui a possibilidade de "todos").',
+          'Negação de "Todo A é B" = "Algum A não é B".',
+          'Negação de "Nenhum A é B" = "Algum A é B".',
+        ],
+        exemplos: ['✔ Todos os guardas são servidores; alguns servidores são concursados ⇒ NÃO dá para concluir que todo guarda é concursado.'],
+        pegadinha: 'Concluir algo que "pode ser" como se fosse "é". A conclusão válida precisa valer em TODOS os diagramas possíveis.',
+      },
+      {
+        titulo: '10. Contagem e probabilidade',
+        explicacao: 'Quantas maneiras existem de fazer algo, e qual a chance de acontecer.',
+        regras: [
+          'Princípio multiplicativo: etapas independentes se multiplicam. 3 camisas × 4 calças = 12 combinações.',
+          'Permutação: organizar n elementos em fila = n! (5! = 120).',
+          'Combinação (ordem NÃO importa): C(n,p) = n! ÷ [p! × (n − p)!]. Escolher 2 de 5: 10.',
+          'Arranjo (ordem importa): escolher 2 de 5 para presidente e vice: 5 × 4 = 20.',
+          'Probabilidade = casos favoráveis ÷ casos possíveis. 3 favoráveis em 10 possíveis = 3/10 = 30%.',
+        ],
+        pegadinha: 'Decidir se a ordem importa. Comissão de 2 pessoas: combinação. Presidente e vice: arranjo.',
+      },
+    ],
     questoes: [
       {
         numero: 1,
@@ -349,6 +474,45 @@ export const materias: Materia[] = [
           'nenhum guarda é concursado.',
           'todos os concursados são guardas.',
           'nenhum servidor municipal é guarda.',
+        ],
+      },
+      {
+        numero: 6,
+        enunciado: 'Um produto de R$ 200 recebe um aumento de 10% e, em seguida, um desconto de 10%. O preço final é:',
+        alternativas: ['R$ 200', 'R$ 198', 'R$ 202', 'R$ 180', 'R$ 220'],
+      },
+      {
+        numero: 7,
+        enunciado: 'Um capital de R$ 2.000 é aplicado a juros simples de 3% ao mês durante 5 meses. O valor dos juros é:',
+        alternativas: ['R$ 150', 'R$ 200', 'R$ 250', 'R$ 300', 'R$ 350'],
+      },
+      {
+        numero: 8,
+        enunciado:
+          'Numa turma, 25 alunos fazem inglês, 18 fazem espanhol e 8 fazem os dois idiomas. Se todos fazem pelo menos um idioma, o total de alunos é:',
+        alternativas: ['35', '43', '51', '33', '41'],
+      },
+      {
+        numero: 9,
+        enunciado: 'A negação da frase "Todos os guardas concluíram o curso" é:',
+        alternativas: [
+          'Nenhum guarda concluiu o curso.',
+          'Algum guarda não concluiu o curso.',
+          'Todos os guardas não concluíram o curso.',
+          'Algum guarda concluiu o curso.',
+          'Pelo menos um guarda concluiu o curso.',
+        ],
+      },
+      {
+        numero: 10,
+        enunciado:
+          'Sabe-se que "se chove, a rua fica molhada". Observa-se que a rua NÃO está molhada. Logo, é correto concluir que:',
+        alternativas: [
+          'choveu.',
+          'não choveu.',
+          'pode ter chovido.',
+          'a rua secou depois da chuva.',
+          'nada se pode concluir.',
         ],
       },
     ],
