@@ -4,7 +4,17 @@ const url = import.meta.env.VITE_SUPABASE_URL as string | undefined
 const key = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined
 
 /** Null quando o Supabase não está configurado (app segue funcionando offline/local). */
-export const supabase = url && key ? createClient(url, key) : null
+/**
+ * PKCE: o retorno do login chega como `?code=...` (query), antes do `#/app`.
+ * No fluxo implícito o token vinha como `#/app#access_token=...`, que o
+ * Supabase não consegue ler por causa do roteamento com hash.
+ */
+export const supabase =
+  url && key
+    ? createClient(url, key, {
+        auth: { flowType: 'pkce', detectSessionInUrl: true },
+      })
+    : null
 
 export interface Lead {
   nome: string
