@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react'
 import Landing from './components/Landing'
+import Conta from './components/Conta'
+import { useSession } from './lib/useSession'
+import { useSyncProgresso } from './lib/syncProgresso'
 import { reenviarLeadsPendentes } from './lib/supabase'
 import Radar from './components/Radar'
 import Plano from './components/Plano'
@@ -34,6 +37,8 @@ export default function App() {
 }
 
 function Painel() {
+  const { session } = useSession()
+  useSyncProgresso(session)
   const [aba, setAba] = useState<Aba>('radar')
   const abaAtual = ABAS.find((a) => a.id === aba)!
 
@@ -47,6 +52,7 @@ function Painel() {
             curso
           </p>
         </div>
+        <Conta session={session} />
         <a className="versao" href="#/">← Página do curso</a>
         <span className="versao">v0.1 · verificado em {atualizadoEm}</span>
       </header>
