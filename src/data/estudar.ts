@@ -9,12 +9,24 @@
 
 import type { Questao } from './types'
 
+export interface Licao {
+  titulo: string
+  /** Explicação curta, em linguagem de iniciante. */
+  explicacao: string
+  regras: string[]
+  /** Exemplos curtos; prefixo "✔" = correto, "✘" = errado. */
+  exemplos?: string[]
+  /** Pegadinha típica de banca. */
+  pegadinha?: string
+}
+
 export interface Materia {
   id: string
   nome: string
   dia: string
   resumo: string
   fonte?: string
+  licoes?: Licao[]
   oQueMaisCai: string[]
   questoes: Questao[]
 }
@@ -32,6 +44,154 @@ export const materias: Materia[] = [
       'Regência verbal',
       'Pontuação',
       'Interpretação de texto',
+    ],
+    fonte:
+      'Conteúdo original, escrito a partir de gramática normativa e dos temas que se repetem em editais de GCM e Polícia Penal. O recorte exato varia por banca: confirmar no anexo de conteúdo programático do edital quando sair.',
+    licoes: [
+      {
+        titulo: '1. Interpretação de texto',
+        explicacao:
+          'Interpretar é entender o que o texto diz (explícito) e o que ele permite concluir (implícito), sem inventar nada. A resposta certa sempre tem apoio no texto.',
+        regras: [
+          'Tema é o assunto geral; ideia central é o que o autor defende sobre o tema.',
+          'Comandos como "infere-se" e "depreende-se" pedem conclusão apoiada no texto, não opinião sua.',
+          'Leia o comando antes do texto: ele diz o que procurar (ideia central, finalidade, sentido de palavra, relação entre trechos).',
+          'Sentido de palavra: sempre pelo contexto da frase, não pelo dicionário.',
+        ],
+        pegadinha:
+          'Alternativas com "sempre", "nunca", "apenas", "todos" costumam exagerar o texto. Também erram as que trocam causa por consequência ou trazem algo verdadeiro que o texto não disse (extrapolação).',
+      },
+      {
+        titulo: '2. Tipos e gêneros textuais',
+        explicacao:
+          'Tipo é a estrutura do texto; gênero é a forma social em que ele aparece. Um mesmo gênero pode misturar tipos.',
+        regras: [
+          'Narração: conta fatos no tempo, com personagens e ações.',
+          'Descrição: retrata características de pessoa, lugar ou objeto.',
+          'Dissertação: expõe ou defende ideias (expositiva ou argumentativa).',
+          'Injunção (instrucional): orienta ou manda fazer, com verbos no imperativo ou infinitivo.',
+          'Gêneros do serviço: boletim de ocorrência, relatório, ofício, comunicado, notícia.',
+        ],
+        pegadinha:
+          'Confundir tipo com gênero: "boletim de ocorrência" é gênero; "narração" é o tipo predominante nele.',
+      },
+      {
+        titulo: '3. Coesão e coerência',
+        explicacao:
+          'Coesão é a ligação entre as partes (conectivos, pronomes, repetições). Coerência é o sentido lógico do conjunto.',
+        regras: [
+          'Adição: e, além disso, também.',
+          'Oposição: mas, porém, contudo, todavia, entretanto, no entanto.',
+          'Conclusão: logo, portanto, por isso, assim.',
+          'Explicação: pois (depois do verbo), porque, já que, visto que.',
+          'Concessão: embora, ainda que, apesar de (reconhece um fato, mas ele não impede o outro).',
+          'Condição: se, caso, desde que, a menos que.',
+        ],
+        exemplos: [
+          '✔ Embora estivesse cansado, o guarda concluiu a ronda. (concessão)',
+          '✘ Trocar "embora" por "porque" muda o sentido: passa a ser causa.',
+        ],
+        pegadinha:
+          'Questões de reescrita: trocar o conectivo por outro da mesma ideia mantém o sentido; de ideia diferente, muda.',
+      },
+      {
+        titulo: '4. Ortografia e palavras que confundem',
+        explicacao: 'Pares que parecem iguais e a banca usa para derrubar.',
+        regras: [
+          'mal (oposto de bem) x mau (oposto de bom).',
+          'há (verbo haver, tempo passado: "há dois anos") x a (tempo futuro ou distância: "daqui a dois anos").',
+          'a fim de (finalidade) x afim (semelhante).',
+          'porque (conjunção, explica) | por que (pergunta ou "pelo qual") | porquê (substantivo, vem com artigo) | por quê (fim de frase).',
+          'onde (lugar onde se está) x aonde (movimento: "aonde vamos?").',
+          'mas (oposição) x mais (quantidade).',
+        ],
+        exemplos: [
+          '✔ Ele chegou há duas horas.',
+          '✔ Não sei por que ele saiu.',
+          '✔ Você saiu por quê?',
+        ],
+        pegadinha:
+          'Regras de acentuação e hífen mudaram com o Acordo Ortográfico: em caso de dúvida em questão específica, conferir no VOLP (vocabulário oficial) ou no texto do edital.',
+      },
+      {
+        titulo: '5. Pontuação (vírgula)',
+        explicacao: 'A vírgula separa partes de uma frase. O erro mais cobrado é separar o que não pode ser separado.',
+        regras: [
+          'NÃO separar sujeito de verbo, nem verbo de complemento.',
+          'Usar para separar itens de uma enumeração.',
+          'Usar para isolar aposto, vocativo e expressões explicativas ("ou seja", "isto é").',
+          'Usar para isolar adjunto adverbial deslocado ou longo no início da frase.',
+          'Usar antes de "mas", "porém", "contudo" e conjunções de oposição.',
+          'Ponto e vírgula: separa itens longos de uma lista ou orações já com vírgulas.',
+        ],
+        exemplos: [
+          '✘ Os guardas, chegaram cedo. (vírgula entre sujeito e verbo)',
+          '✔ Natal, capital do Rio Grande do Norte, tem muitas dunas. (aposto isolado)',
+        ],
+      },
+      {
+        titulo: '6. Concordância verbal e nominal',
+        explicacao: 'O verbo concorda com o sujeito; o adjetivo concorda com o substantivo.',
+        regras: [
+          'Verbo haver no sentido de existir é impessoal: fica no singular ("Havia muitos candidatos").',
+          'Verbo fazer indicando tempo decorrido também fica no singular ("Faz três anos").',
+          '"Mais de um" pede verbo no singular ("Mais de um guarda chegou").',
+          'Com "se": se o verbo é transitivo direto, concorda com o que vem depois ("Vendem-se casas"); se pede preposição, fica no singular ("Precisa-se de guardas").',
+          'Sujeito composto antes do verbo: verbo no plural.',
+          '"Meio" (advérbio) e "menos" não variam; "anexo" e "obrigado" concordam com o substantivo ou com quem fala.',
+        ],
+        exemplos: [
+          '✔ Havia muitos candidatos na fila.',
+          '✘ Haviam muitos candidatos na fila.',
+          '✔ Precisa-se de reforços urgentes.',
+        ],
+        pegadinha:
+          'O sujeito costuma vir longe do verbo ou depois dele. Ache o sujeito antes de decidir.',
+      },
+      {
+        titulo: '7. Regência verbal',
+        explicacao: 'Regência é a relação entre o verbo e o complemento, com ou sem preposição. O mesmo verbo muda de regência conforme o sentido.',
+        regras: [
+          'Assistir (presenciar, ver) pede "a": assistiu ao acidente. Assistir (ajudar) pede objeto direto.',
+          'Obedecer e desobedecer pedem "a": obedecer à lei.',
+          'Preferir uma coisa a outra (sem "do que").',
+          'Visar (almejar) e aspirar (desejar) pedem "a". Aspirar (respirar) é direto.',
+          'Implicar (acarretar) é direto: isso implica custos.',
+          'Ir e chegar pedem "a" (não "em"): chegou ao quartel.',
+          'Esquecer e lembrar: sem pronome são diretos; com pronome pedem "de" ("esqueci-me do prazo").',
+        ],
+        exemplos: ['✔ O guarda assistiu ao acidente.', '✔ Prefiro estudar a perder tempo.'],
+      },
+      {
+        titulo: '8. Crase',
+        explicacao: 'Crase é a fusão da preposição "a" com o artigo "a(s)" (ou com o início de "aquele", "aquela", "aquilo").',
+        regras: [
+          'Teste prático: troque a palavra feminina por uma masculina. Se aparecer "ao", há crase ("vou à escola" → "vou ao colégio").',
+          'Há crase em locuções femininas: à noite, às vezes, à procura de, à espera de, à medida que.',
+          'Há crase na indicação de horas exatas: às 8h, à uma hora.',
+          'NÃO há crase antes de palavra masculina, verbo, pronome pessoal (ela, você), artigo indefinido ou expressões com palavra repetida (frente a frente).',
+          'Antes de "casa" e "terra" (firme), sem determinante, não há crase.',
+          'Facultativa: antes de pronome possessivo feminino e de nome próprio feminino.',
+        ],
+        exemplos: [
+          '✔ Vou à festa de formatura.',
+          '✘ Vou à pé para o trabalho. (pé é masculino)',
+          '✘ Entreguei o documento à ela. (pronome pessoal)',
+        ],
+        pegadinha:
+          'Na dúvida entre "a" e "à", faça o teste do masculino e confira se o verbo pede a preposição "a".',
+      },
+      {
+        titulo: '9. Colocação pronominal',
+        explicacao: 'Posição do pronome oblíquo (me, te, se, o, a, lhe, nos...) em relação ao verbo.',
+        regras: [
+          'Próclise (antes do verbo) é obrigatória com palavra negativa ("não me disse"), advérbio, pronome relativo/indefinido/interrogativo e conjunção subordinativa ("que", "se").',
+          'Ênclise (depois do verbo): início de frase, depois de vírgula e imperativo afirmativo ("Entregue-me o relatório").',
+          'Mesóclise (no meio do verbo): só em futuro do presente ou do pretérito, quando o verbo abre a oração ("Dar-lhe-ei a resposta").',
+          'Na norma-padrão, não se começa frase com pronome oblíquo.',
+        ],
+        exemplos: ['✔ Não me avisaram do prazo.', '✔ Avise-me do prazo.', '✘ Me avise do prazo. (norma-padrão)'],
+      },
     ],
     questoes: [
       {
@@ -89,6 +249,55 @@ export const materias: Materia[] = [
           'a Guarda substitui a Polícia Militar.',
           'a Guarda só atua à noite.',
           'a Guarda fiscaliza rodovias.',
+        ],
+      },
+      {
+        numero: 6,
+        enunciado: 'Assinale a alternativa em que "mal" e "mau" foram empregados corretamente:',
+        alternativas: [
+          'O mal policial agiu de mal fé.',
+          'Ele passou mal, mas não é mau profissional.',
+          'O mau cheiro o fez passar mau.',
+          'Mal chegou, saiu de mal humor, pois estava mau.',
+          'Ela é uma mal pessoa e passou mau.',
+        ],
+      },
+      {
+        numero: 7,
+        enunciado: 'Assinale a alternativa em que o uso de "por que / porque / porquê / por quê" está correto:',
+        alternativas: [
+          'Não sei porque ele faltou.',
+          'Ele faltou por que estava doente.',
+          'Você faltou por quê?',
+          'Ninguém soube o por que da falta.',
+          'Por que ele faltou, ninguém sabe o porque.',
+        ],
+      },
+      {
+        numero: 8,
+        enunciado: 'Em "Embora estivesse cansado, o guarda concluiu a ronda", a oração iniciada por "embora" expressa ideia de:',
+        alternativas: ['causa.', 'condição.', 'concessão.', 'conclusão.', 'finalidade.'],
+      },
+      {
+        numero: 9,
+        enunciado: 'Assinale a alternativa em que a colocação do pronome está de acordo com a norma-padrão:',
+        alternativas: [
+          'Me entregue o relatório hoje.',
+          'Entregaram-me o relatório ontem.',
+          'Não entregaram-me o relatório.',
+          'Que entregaram-me o relatório?',
+          'Entregarei-lhe o relatório amanhã.',
+        ],
+      },
+      {
+        numero: 10,
+        enunciado: 'Assinale a alternativa em que o verbo está de acordo com a regência da norma-padrão:',
+        alternativas: [
+          'Os candidatos aspiravam o cargo de guarda.',
+          'O comandante visa a segurança da cidade e obedece as ordens.',
+          'Prefiro estudar do que perder tempo.',
+          'Ele chegou na delegacia às oito horas.',
+          'A equipe assistiu ao treinamento e obedeceu ao regulamento.',
         ],
       },
     ],

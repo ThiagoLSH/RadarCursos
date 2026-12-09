@@ -38,6 +38,33 @@ export default function Estudar() {
                   <p>{m.resumo}</p>
                   {m.fonte && <p className="fonte-texto">Fonte: {m.fonte}</p>}
 
+                  {m.licoes && (
+                    <>
+                      <h4>Aula</h4>
+                      <div className="licoes">
+                        {m.licoes.map((l) => (
+                          <details key={l.titulo} className="licao">
+                            <summary>{l.titulo}</summary>
+                            <p>{l.explicacao}</p>
+                            <ul className="notas">
+                              {l.regras.map((r) => (
+                                <li key={r}>{r}</li>
+                              ))}
+                            </ul>
+                            {l.exemplos && (
+                              <ul className="exemplos">
+                                {l.exemplos.map((x) => (
+                                  <li key={x}>{x}</li>
+                                ))}
+                              </ul>
+                            )}
+                            {l.pegadinha && <p className="pegadinha">⚠️ {l.pegadinha}</p>}
+                          </details>
+                        ))}
+                      </div>
+                    </>
+                  )}
+
                   <h4>O que mais cai</h4>
                   <ul className="chips-lista">
                     {m.oQueMaisCai.map((item) => (
