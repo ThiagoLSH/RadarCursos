@@ -1,3 +1,7 @@
+import { useState } from 'react'
+import BotaoSimbionte from './BotaoSimbionte'
+import { materias } from '../data/estudar'
+import { FORMATOS, montarPrompt, type Formato } from '../lib/promptEstudo'
 import {
   avisos,
   decisoesPendentes,
@@ -9,6 +13,22 @@ import {
 } from '../data/curso'
 
 export default function Curso() {
+  const [mat, setMat] = useState(materias[0].id)
+  const [tema, setTema] = useState('__livre__')
+  const [formato, setFormato] = useState<Formato>('aula')
+  const [prompt, setPrompt] = useState('')
+  const [copiado, setCopiado] = useState(false)
+  const materia = materias.find((m) => m.id === mat)!
+
+  function gerar() {
+    setPrompt(montarPrompt(materia, tema, formato))
+    setCopiado(false)
+  }
+  async function copiar() {
+    await navigator.clipboard.writeText(prompt)
+    setCopiado(true)
+  }
+
   return (
     <section>
       <div className="glass destaque">
@@ -17,6 +37,47 @@ export default function Curso() {
         <p>
           <strong>{publicoAlvo.titulo}.</strong> {publicoAlvo.descricao}
         </p>
+      </div>
+
+      <h3 className="titulo-secao">Gerar conteúdo de estudo</h3>
+      <div className="palco">
+        <label className="campo">
+          Matéria
+          <select value={mat} onChange={(e) => { setMat(e.target.value); setTema('__livre__') }}>
+            {materias.map((m) => (
+              <option key={m.id} value={m.id}>{m.nome}</option>
+            ))}
+          </select>
+        </label>
+        <label className="campo">
+          Tema
+          <select value={tema} onChange={(e) => setTema(e.target.value)}>
+            <option value="__livre__">Matéria inteira (o que mais cai)</option>
+            {(materia.licoes ?? []).map((l) => (
+              <option key={l.titulo} value={l.titulo.replace(/^\d+\.\s*/, '')}>{l.titulo}</option>
+            ))}
+          </select>
+        </label>
+        <label className="campo">
+          Formato
+          <select value={formato} onChange={(e) => setFormato(e.target.value as Formato)}>
+            {FORMATOS.map((f) => (
+              <option key={f.id} value={f.id}>{f.rotulo}</option>
+            ))}
+          </select>
+        </label>
+        <BotaoSimbionte onClick={gerar}>Gerar conteúdo de estudo</BotaoSimbionte>
+        {prompt && (
+          <div className="prompt-saida">
+            <textarea readOnly value={prompt} aria-label="Prompt gerado" />
+            <div className="prompt-acoes">
+              <button className="btn" onClick={copiar}>{copiado ? '✅ Copiado!' : 'Copiar prompt'}</button>
+              <a className="btn" target="_blank" rel="noreferrer" href={`https://claude.ai/new?q=${encodeURIComponent(prompt)}`}>Abrir no Claude</a>
+              <a className="btn" target="_blank" rel="noreferrer" href="https://gemini.google.com/app">Abrir o Gemini</a>
+            </div>
+            <p className="pequeno">No Gemini, cole o prompt copiado. Revise o resultado com a fonte oficial antes de publicar.</p>
+          </div>
+        )}
       </div>
 
       <h3 className="titulo-secao">{metodoConteudo.titulo}</h3>
