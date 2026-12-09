@@ -2,7 +2,8 @@ import {
   avisos,
   decisoesPendentes,
   mercados,
-  modeloReferencia,
+  fontesDeConteudo,
+  metodoConteudo,
   publicoAlvo,
   trilhas,
 } from '../data/curso'
@@ -12,30 +13,30 @@ export default function Curso() {
     <section>
       <div className="glass destaque">
         <span className="tag">🚧 Planejamento — preço e lançamento a definir</span>
-        <h2>Curso preparatório — estilo Missão Elite, do zero</h2>
+        <h2>Curso preparatório — do zero</h2>
         <p>
           <strong>{publicoAlvo.titulo}.</strong> {publicoAlvo.descricao}
         </p>
       </div>
 
-      <h3 className="titulo-secao">Modelo de referência</h3>
-      <div className="glass">
-        <h4>
-          {modeloReferencia.nome}{' '}
-          <a href={modeloReferencia.post} target="_blank" rel="noreferrer" className="fonte">
-            ↗ ver o post
-          </a>
-        </h4>
-        <p>{modeloReferencia.descricao}</p>
-        <ul className="notas">
-          {modeloReferencia.comoFunciona.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-        <p>
-          <strong>Gancho:</strong> {modeloReferencia.gancho}
-        </p>
-        <p className="muted">{modeloReferencia.precoReferencia}</p>
+      <h3 className="titulo-secao">{metodoConteudo.titulo}</h3>
+      <div className="grade duas-colunas">
+        <div className="glass">
+          <p>{metodoConteudo.descricao}</p>
+          <ol className="notas">
+            {metodoConteudo.passos.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ol>
+        </div>
+        <div className="glass">
+          <h4>Fontes que usamos</h4>
+          <ul className="notas">
+            {fontesDeConteudo.map((f) => (
+              <li key={f}>{f}</li>
+            ))}
+          </ul>
+        </div>
       </div>
 
       <h3 className="titulo-secao">Trilhas — base comum + escolha do lado</h3>

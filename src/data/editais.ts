@@ -127,7 +127,7 @@ export const editais: Edital[] = [
     mercadoCurso: true,
     notas: [
       'Inscrições já fecharam — Thiago perdeu este ciclo.',
-      'Vale para o próximo ciclo e como mercado do modelo Missão Elite (o modelo é focado na PMPE).',
+      'Vale para o próximo ciclo da PM PE.',
     ],
     fonte: {
       rotulo: 'Gran Cursos — Concurso PM PE',
