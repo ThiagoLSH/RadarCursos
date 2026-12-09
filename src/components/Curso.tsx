@@ -41,6 +41,7 @@ export default function Curso() {
 
       <h3 className="titulo-secao">Gerar conteúdo de estudo</h3>
       <div className="palco">
+        <div className="palco-campos">
         <label className="campo">
           Matéria
           <select value={mat} onChange={(e) => { setMat(e.target.value); setTema('__livre__') }}>
@@ -66,7 +67,10 @@ export default function Curso() {
             ))}
           </select>
         </label>
-        <BotaoSimbionte onClick={gerar}>Gerar conteúdo de estudo</BotaoSimbionte>
+        </div>
+        <div className="palco-botao">
+          <BotaoSimbionte onClick={gerar}>Gerar conteúdo de estudo</BotaoSimbionte>
+        </div>
         {prompt && (
           <div className="prompt-saida">
             <textarea readOnly value={prompt} aria-label="Prompt gerado" />

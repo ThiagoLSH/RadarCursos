@@ -48,44 +48,52 @@ uniform sampler2D uSeg;
 out vec4 o;
 float sdPill(vec2 c){ vec2 q = vec2(max(abs(c.x)-uHalf,0.), c.y); return length(q)-uR; }
 float smin(float a, float b, float k){ float h = max(k-abs(a-b),0.)/k; return min(a,b)-h*h*k*0.25; }
-void main(){
-  vec2 p = vec2(gl_FragCoord.x, uRes.y*uDpr - gl_FragCoord.y) / uDpr;
-  vec2 c = p - uCenter;
-  float dB = sdPill(c);
-  float dS = 1e4;
+// campo de distância da matéria (corpo + fios fundidos)
+float field(vec2 p, out float dB, out float dS){
+  dB = sdPill(p - uCenter);
+  dS = 1e4;
   for (int i = 0; i < ${MAX_SEG}; i++) {
     if (i >= uCount) break;
     vec4 s = texelFetch(uSeg, ivec2(i,0), 0);
     vec4 r = texelFetch(uSeg, ivec2(i,1), 0);
-    vec2 lo = min(s.xy, s.zw) - 14.; vec2 hi = max(s.xy, s.zw) + 14.;
+    vec2 lo = min(s.xy, s.zw) - 16.; vec2 hi = max(s.xy, s.zw) + 16.;
     if (p.x < lo.x || p.y < lo.y || p.x > hi.x || p.y > hi.y) continue;
     vec2 ba = s.zw - s.xy; vec2 pa = p - s.xy;
     float h = clamp(dot(pa,ba)/max(dot(ba,ba),1e-4), 0., 1.);
     float d = length(pa - ba*h) - mix(r.x, r.y, h);
-    dS = smin(dS, d, 3.5);
+    dS = smin(dS, d, 4.);
   }
-  float d = dS > 999. ? dB : smin(dB, dS, 8.);
-  float aa = 1. - smoothstep(-0.7, 0.7, d);
+  return dS > 999. ? dB : smin(dB, dS, 9.);
+}
+float fieldOnly(vec2 p){ float a, b; return field(p, a, b); }
+void main(){
+  vec2 p = vec2(gl_FragCoord.x, uRes.y*uDpr - gl_FragCoord.y) / uDpr;
+  float dB, dS;
+  float d = field(p, dB, dS);
+  float aa = 1. - smoothstep(-0.55, 0.55, d);
 
-  // normal 2D a partir do gradiente do campo (y para baixo)
-  vec2 g = vec2(dFdx(d), -dFdy(d));
-  vec2 n = g / max(length(g), 1e-4);
-  float edge = 1. - smoothstep(0., 6., -d);
-  float gloss = dS > 999. ? 1. : 1. + 0.55*smoothstep(-2., 5., dB - dS);
+  // normal por diferenças finitas (só perto da borda): bordas lisas, sem serrilhado
+  vec2 n = vec2(0., -1.);
+  float edge = 0.;
+  if (abs(d) < 9.) {
+    float e = 1.2;
+    vec2 g = vec2(fieldOnly(p + vec2(e,0.)) - fieldOnly(p - vec2(e,0.)),
+                  fieldOnly(p + vec2(0.,e)) - fieldOnly(p - vec2(0.,e)));
+    n = g / max(length(g), 1e-4);
+    edge = 1. - smoothstep(0., 6.5, -d);
+  }
+  float gloss = dS > 999. ? 1. : 1. + 0.6*smoothstep(-2., 5., dB - dS);
 
   vec3 base = vec3(0.031, 0.039, 0.051);               // #080a0d fosco
   float top = pow(max(dot(n, vec2(0.,-1.)), 0.), 2.2);  // brilho prateado no topo
   float rim = pow(max(dot(n, normalize(vec2(0.45, 0.9))), 0.), 2.0); // luz azul-violeta
-  float inner = smoothstep(-2.5, 0., d) * smoothstep(0., -0.6, d) * 0.0;
   vec3 col = base
-    + vec3(0.62, 0.70, 0.86) * top * edge * 0.55 * gloss
-    + vec3(0.32, 0.30, 0.85) * rim * edge * 0.38
-    + vec3(0.05, 0.06, 0.09) * (1. - smoothstep(-14., 0., -d)) * 0.0 + inner;
-  // leve variação de matéria (fosca, sem plástico)
+    + vec3(0.62, 0.70, 0.86) * top * edge * 0.6 * gloss
+    + vec3(0.32, 0.30, 0.85) * rim * edge * 0.42;
   col += 0.012 * (1. - edge) * (0.5 + 0.5*sin(p.x*0.21 + p.y*0.17));
 
   // sombra de contato suave sob o corpo
-  float dSh = sdPill(c - vec2(0., 9.));
+  float dSh = sdPill(p - uCenter - vec2(0., 9.));
   float sh = (1. - smoothstep(-6., 24., dSh)) * 0.22;
   vec3 shc = vec3(0.031, 0.039, 0.051) * sh;
   o = vec4(col * aa + shc * (1. - aa), aa + sh * (1. - aa));
@@ -234,7 +242,7 @@ export default function BotaoSimbionte({
       const rx = cx0 + cx + Math.cos(ang) * R
       const ry = cy0 + Math.sin(ang) * R
       const len = kind === 'probe' ? Math.min(34 + Math.random() * 20, n.dist * 0.7 + 20)
-        : Math.min(Math.max(n.dist * 0.8, 34), 100 * reach)
+        : Math.min(Math.max(n.dist * 0.85, 38), 125 * reach)
       const rest = len / (N - 1)
       const side = Math.random() < 0.5 ? -1 : 1
       const nx = Math.cos(ang), ny = Math.sin(ang)
@@ -257,7 +265,7 @@ export default function BotaoSimbionte({
       last = { x: cur.x, y: cur.y }
       const n = nearestOnPill(cur.x, cur.y)
       const inside = n.dist < 0
-      const near = n.dist >= 0 && n.dist < 125
+      const near = n.dist >= 0 && n.dist < 170
 
       // vínculo: parado perto fortalece (~settleSeconds); agitar enfraquece
       if (near && speed < 0.6) still = Math.min(1, still + DT / settleSeconds)
@@ -267,8 +275,8 @@ export default function BotaoSimbionte({
       const mains = strands.filter((s) => s.kind === 'main' && s.state !== 'snap').length
       const probes = strands.filter((s) => s.kind === 'probe' && s.state !== 'snap').length
       const maxMain = 3 + (still > 0.6 ? 1 : 0)
-      if (near && mains < maxMain && Math.random() < 0.035 + still * 0.03) spawn(now, 'main')
-      if (n.dist < 160 && n.dist > 0 && probes < 3 && Math.random() < 0.03) spawn(now, 'probe')
+      if (near && mains < maxMain && Math.random() < 0.05 + still * 0.04) spawn(now, 'main')
+      if (n.dist < 210 && n.dist > 0 && probes < 4 && Math.random() < 0.03) spawn(now, 'probe')
 
       const reachMax = 1.7 + still * 0.5
       for (const s of strands) {
@@ -291,7 +299,7 @@ export default function BotaoSimbionte({
 
         if (s.state !== 'snap') {
           const preparing = now - s.born < s.settle
-          const gone = inside || n.dist > (s.kind === 'probe' ? 175 : 150) || cur.x < -500
+          const gone = inside || n.dist > (s.kind === 'probe' ? 210 : 190) || cur.x < -500
           if (!gone && !preparing) {
             const k = s.kind === 'probe' ? 0.03
               : (s.state === 'grip' ? 0.35 : 0.05) * (0.6 + still * 0.8) * grip
@@ -361,7 +369,7 @@ export default function BotaoSimbionte({
           const taper = 1 - (i / (N - 1)) * 0.5
           const neck = s.state === 'snap' && !split && Math.abs(i - N / 2) < 2.5 ? 1 - t * 0.92 : 1
           const bulb = i === last ? 1.4 : 1 // ponta livre engrossa ao recolher
-          return 5.4 * scale * taper * thin * neck * (split ? bulb : 1)
+          return 6.6 * scale * taper * thin * neck * (split ? bulb : 1)
         }
         for (let i = 0; i < Math.min(body, N) - 1; i++) {
           push(s.p[i], s.p[i + 1], rad(i, Math.min(body, N) - 1), rad(i + 1, Math.min(body, N) - 1))
