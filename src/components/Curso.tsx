@@ -73,9 +73,8 @@ export default function Curso() {
             <div className="prompt-acoes">
               <button className="btn" onClick={copiar}>{copiado ? '✅ Copiado!' : 'Copiar prompt'}</button>
               <a className="btn" target="_blank" rel="noreferrer" href={`https://claude.ai/new?q=${encodeURIComponent(prompt)}`}>Abrir no Claude</a>
-              <a className="btn" target="_blank" rel="noreferrer" href="https://gemini.google.com/app">Abrir o Gemini</a>
             </div>
-            <p className="pequeno">No Gemini, cole o prompt copiado. Revise o resultado com a fonte oficial antes de publicar.</p>
+            <p className="pequeno">O Claude abre com o prompt já preenchido. Revise o resultado com a fonte oficial antes de publicar.</p>
           </div>
         )}
       </div>
