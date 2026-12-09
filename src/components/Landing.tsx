@@ -117,6 +117,10 @@ export default function Landing() {
         {avisos.slice(0, 2).map((a) => (
           <p key={a}>{a}</p>
         ))}
+        <p>
+          <a href="/privacidade.html">Política de Privacidade</a> ·{' '}
+          <a href="/termos.html">Termos de Serviço</a>
+        </p>
       </footer>
     </div>
   )

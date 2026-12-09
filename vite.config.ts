@@ -9,6 +9,7 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg'],
+      workbox: { navigateFallbackDenylist: [/^\/(privacidade|termos)\.html$/] },
       manifest: {
         name: 'Radar de Concursos Policiais',
         short_name: 'Radar',
