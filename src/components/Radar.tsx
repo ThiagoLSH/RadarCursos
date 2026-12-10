@@ -1,5 +1,24 @@
 import { useMemo, useState } from 'react'
 import { atualizadoEm, editais, type StatusEdital } from '../data/editais'
+import { cardPNG, diasAte, resumoEdital } from '../lib/radarUtils'
+
+type Ordem = 'padrao' | 'vagas' | 'prova'
+const numVagas = (v: string) => parseInt(v.replace(/\D/g, ''), 10) || 0
+
+async function compartilhar(e: (typeof editais)[number]) {
+  const texto = resumoEdital(e)
+  const blob = await cardPNG(e)
+  const file = new File([blob], `${e.id}.png`, { type: 'image/png' })
+  if (navigator.canShare?.({ files: [file] })) {
+    await navigator.share({ files: [file], text: texto }).catch(() => {})
+  } else {
+    const a = document.createElement('a')
+    a.href = URL.createObjectURL(blob)
+    a.download = `${e.id}.png`
+    a.click()
+    await navigator.clipboard?.writeText(texto).catch(() => {})
+  }
+}
 
 const STATUS_CLASS: Record<StatusEdital, string> = {
   'Edital publicado': 'badge-publicado',
@@ -28,16 +47,26 @@ export default function Radar() {
   const [filtro, setFiltro] = useState<'Todos' | StatusEdital>('Todos')
   const [estado, setEstado] = useState<'Todos' | 'RN' | 'PB' | 'PE' | 'CE'>('Todos')
 
+  const [busca, setBusca] = useState('')
+  const [ordem, setOrdem] = useState<Ordem>('padrao')
+
   const alvo = editais.find((e) => e.alvoPrincipal)
 
   const lista = useMemo(
-    () =>
-      editais.filter(
+    () => {
+      const q = busca.trim().toLowerCase()
+      const r = editais.filter(
         (e) =>
           (filtro === 'Todos' || e.status === filtro) &&
-          (estado === 'Todos' || e.estado === estado),
-      ),
-    [filtro, estado],
+          (estado === 'Todos' || e.estado === estado) &&
+          (!q || `${e.concurso} ${e.orgao} ${e.banca}`.toLowerCase().includes(q)),
+      )
+      if (ordem === 'vagas') r.sort((a, b) => numVagas(b.vagas) - numVagas(a.vagas))
+      if (ordem === 'prova')
+        r.sort((a, b) => (diasAte(a.provaData) ?? 9e9) - (diasAte(b.provaData) ?? 9e9))
+      return r
+    },
+    [filtro, estado, busca, ordem],
   )
 
   return (
@@ -54,6 +83,18 @@ export default function Radar() {
       )}
 
       <div className="filtros">
+        <input
+          className="busca"
+          type="search"
+          placeholder="Buscar concurso, órgão ou banca…"
+          value={busca}
+          onChange={(e) => setBusca(e.target.value)}
+        />
+        <select className="select-estado" value={ordem} onChange={(e) => setOrdem(e.target.value as Ordem)} aria-label="Ordenar">
+          <option value="padrao">Ordem padrão</option>
+          <option value="vagas">Mais vagas</option>
+          <option value="prova">Prova mais próxima</option>
+        </select>
         {FILTROS.map((f) => (
           <button
             key={f}
@@ -91,6 +132,18 @@ export default function Radar() {
               <span className={`badge ${STATUS_CLASS[e.status]}`}>{e.status}</span>
               <span className="estado">{e.estado}</span>
             </div>
+            {(() => {
+              const dp = diasAte(e.provaData)
+              const di = diasAte(e.inscricoesFim)
+              return (
+                <>
+                  {di !== null && di >= 0 && di <= 15 && (
+                    <p className="alerta">🔥 Inscrições terminam em {di === 0 ? 'hoje' : `${di} dias`}</p>
+                  )}
+                  {dp !== null && dp >= 0 && <p className="contagem">⏳ Faltam {dp} dias para a prova</p>}
+                </>
+              )
+            })()}
             <h3>
               {e.concurso}
               {e.alvoPrincipal && <span className="tag-alvo"> alvo</span>}
@@ -136,6 +189,7 @@ export default function Radar() {
                 <li key={i}>{n}</li>
               ))}
             </ul>
+            <button className="chip" onClick={() => compartilhar(e)}>📤 Compartilhar card</button>
             {e.fonte && (
               <a href={e.fonte.url} target="_blank" rel="noreferrer" className="fonte">
                 ↗ {e.fonte.rotulo}

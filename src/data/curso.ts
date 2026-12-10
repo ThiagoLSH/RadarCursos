@@ -4,23 +4,25 @@
  * definidos. Não invente preço nem data aqui.
  */
 
-export const modeloReferencia = {
-  nome: 'Missão ELITE (@missaoeliteofc)',
-  post: 'https://www.instagram.com/p/DgJf0W1Ml98/',
+export const metodoConteudo = {
+  titulo: 'Como o conteúdo é produzido',
   descricao:
-    'Exemplo indicado pelo Thiago em 09/12/2026. Focado em Soldado PMPE e Bombeiro PE (banca AOCP).',
-  comoFunciona: [
-    'Missão do dia pronta para o aluno executar',
-    '+2.000 questões AOCP com a pegadinha explicada',
-    'Simulado de 60 questões todo domingo',
-    'Redação corrigida de 0 a 40',
-    'Venda por "Manda PREÇO no direct" + link na bio',
+    'Todo material é escrito por nós, a partir de fontes públicas e oficiais, e organizado em linguagem de iniciante. Nada é copiado de cursos ou apostilas de terceiros.',
+  passos: [
+    'Pesquisar o que cai: editais, conteúdo programático e provas anteriores da banca',
+    'Estudar a fonte oficial: texto da lei, Constituição, edital e site da banca',
+    'Reescrever com nossas palavras, em resumo curto e direto',
+    'Montar questões de fixação autorais, sem copiar questões protegidas',
+    'Revisar: o que não tiver confirmação no texto oficial fica marcado como "a confirmar"',
   ],
-  gancho:
-    'Regras de eliminação como gancho: zerou um bloco, está fora; redação abaixo de 12, está fora.',
-  precoReferencia:
-    'O modelo vende por menos de R$ 1/dia — é o preço DELES, não o do nosso curso. Nosso preço ainda será definido.',
 }
+
+export const fontesDeConteudo = [
+  'Planalto (planalto.gov.br): Constituição e leis na íntegra',
+  'Editais e sites das bancas (Cebraspe, IDECAN, AOCP): conteúdo programático e formato de prova',
+  'Diários Oficiais: publicações e retificações de edital',
+  'Provas anteriores: apenas para entender o estilo da banca, sem reproduzir o texto',
+]
 
 export const publicoAlvo = {
   titulo: 'Para quem está começando do zero',
@@ -61,7 +63,7 @@ export const trilhas: Trilha[] = [
     id: 'pm',
     nome: 'Trilha PM',
     descricao:
-      'Foco na PM PE (modelo Missão Elite): o formato de missão diária e simulado de domingo nasceu para esse mercado.',
+      'Foco na PM PE: banca AOCP, base comum e o estilo de prova da banca.',
     vagas: 'PM PE: 1.320 vagas (inscrições encerradas — próximo ciclo)',
   },
 ]
@@ -73,7 +75,7 @@ export const mercados = [
   },
   {
     concurso: 'PM PE',
-    motivo: 'Território do Missão Elite: 1.320 vagas, mas as inscrições deste ciclo já fecharam — vale para o próximo ciclo.',
+    motivo: '1.320 vagas, mas as inscrições deste ciclo já fecharam — vale para o próximo ciclo.',
   },
   {
     concurso: 'GCM Natal',
@@ -83,14 +85,14 @@ export const mercados = [
 
 export const decisoesPendentes = [
   'Formato do curso (vídeo é o forte do Thiago — a definir)',
-  'Preço (a definir — não usar o preço do Missão Elite como se fosse o nosso)',
+  'Preço (a definir)',
   'Primeiro módulo a gravar',
   'Plano de lançamento',
-  'Observar formato e preço da concorrência no Instagram antes de definir',
+  'Pesquisar formato e preço da concorrência antes de definir',
 ]
 
 export const avisos = [
   'Não prometer aprovação.',
-  'Não usar material de terceiros sem checar direitos.',
+  'Não copiar material de terceiros: pesquisar, reescrever com nossas palavras e citar a fonte oficial.',
   'A correção das questões é feita no chat com o Robson — sem gabarito exposto no curso.',
 ]

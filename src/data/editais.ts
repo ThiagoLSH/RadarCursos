@@ -26,6 +26,9 @@ export interface Edital {
   inscricoes: string
   prova: string
   taxa?: string
+  /** Datas oficiais em ISO (AAAA-MM-DD), usadas só para contagem regressiva. */
+  provaData?: string
+  inscricoesFim?: string
   status: StatusEdital
   /** Alvo principal de estudo do Thiago. */
   alvoPrincipal?: boolean
@@ -92,6 +95,8 @@ export const editais: Edital[] = [
     inscricoes: '12/11/2026 – 04/01/2027',
     prova: '21/03/2027 (tarde), 4h30 — 60 objetivas + discursiva (10 pts)',
     taxa: 'R$ 250',
+    provaData: '2027-03-21',
+    inscricoesFim: '2027-01-04',
     status: 'Edital publicado',
     notas: [
       'Edital nº 1 SAD-SEAP/PE, publicado no DOE de 04/11/2026.',
@@ -117,11 +122,12 @@ export const editais: Edital[] = [
     nivel: 'Médio (Soldado) / Superior (Oficial)',
     inscricoes: 'Encerradas em 23/11/2026',
     prova: '21/02/2027',
+    provaData: '2027-02-21',
     status: 'Edital publicado',
     mercadoCurso: true,
     notas: [
       'Inscrições já fecharam — Thiago perdeu este ciclo.',
-      'Vale para o próximo ciclo e como mercado do modelo Missão Elite (o modelo é focado na PMPE).',
+      'Vale para o próximo ciclo da PM PE.',
     ],
     fonte: {
       rotulo: 'Gran Cursos — Concurso PM PE',
@@ -140,6 +146,7 @@ export const editais: Edital[] = [
     inscricoes: 'Abertas até 23/12/2026',
     prova: 'Seleção usa só a nota do ENEM 2026',
     taxa: 'R$ 120',
+    inscricoesFim: '2026-12-23',
     status: 'Inscrições abertas',
     notas: [
       'Só vale para quem fez o ENEM 2026 — a seleção é só pela nota do ENEM.',
@@ -191,6 +198,7 @@ export const editais: Edital[] = [
     nivel: 'Médio',
     inscricoes: 'Normais encerradas — Justiça mandou reabrir para isenção/cota',
     prova: '10/01/2027',
+    provaData: '2027-01-10',
     status: 'Edital publicado',
     notas: [
       'Inscrições normais já fecharam; a reabertura determinada pela Justiça vale para quem tem direito a isenção ou cota. Acompanhar a reabertura.',

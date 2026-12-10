@@ -30,7 +30,7 @@ npm run preview  # serve a versão de produção localmente
 | **Radar** | Cards dos editais de PM, PP e GCM no RN, PB, PE e CE, com vagas, salário, banca, inscrições, prova, status e link da fonte. Filtros por status e por estado. |
 | **Plano** | Plano GCM Natal de 2h/dia: ciclo semanal, TAF 3x/semana, marcos de 30/60/90 dias e a Missão 1 com as 10 questões. |
 | **Estudar** | As 8 matérias da base GCM, cada uma com resumo, o dia dela no ciclo, a lista "o que mais cai" e questões de fixação. |
-| **Curso** | Planejamento do curso estilo Missão Elite: modelo de referência, trilhas (base comum + PM, PP e GCM), mercados e decisões pendentes. Preço e lançamento ainda não definidos. |
+| **Curso** | Planejamento do curso: como o conteúdo é produzido (fontes oficiais), trilhas (base comum + PM, PP e GCM), mercados e decisões pendentes. Preço e lançamento ainda não definidos. |
 
 ## Estrutura do projeto
 
