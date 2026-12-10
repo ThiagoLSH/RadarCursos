@@ -494,3 +494,14 @@ code {
 .prompt-saida { width: 100%; display: grid; gap: .6rem; }
 .prompt-saida textarea { width: 100%; min-height: 260px; background: rgba(0,0,0,.35); color: var(--texto); border: 1px solid var(--borda); border-radius: 12px; padding: .8rem; font: .85rem/1.5 ui-monospace, monospace; }
 .prompt-acoes { display: flex; gap: .5rem; flex-wrap: wrap; }
+.palco-saida { width: 100%; display: grid; gap: .75rem; }
+.gerando { color: var(--destaque); font-weight: 600; text-align: center; animation: pulsa 1.4s ease-in-out infinite; }
+@keyframes pulsa { 50% { opacity: .5; } }
+.erro-msg { color: var(--vermelho); font-weight: 600; text-align: center; }
+.conteudo-gerado { background: rgba(255,255,255,.04); border: 1px solid var(--borda); border-radius: 14px; padding: 1.1rem 1.25rem; display: grid; gap: .75rem; }
+.md h4 { margin: 1.1rem 0 .3rem; color: var(--destaque); }
+.md h4:first-child { margin-top: 0; }
+.md p { margin: .35rem 0; }
+.md ul, .md ol { margin: .35rem 0; padding-left: 1.3rem; }
+.md li { margin: .2rem 0; }
+.prompt-saida summary { cursor: pointer; color: var(--muted); font-size: .9rem; }

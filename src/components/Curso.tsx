@@ -2,6 +2,10 @@ import { useState } from 'react'
 import BotaoSimbionte from './BotaoSimbionte'
 import { materias } from '../data/estudar'
 import { FORMATOS, montarPrompt, type Formato } from '../lib/promptEstudo'
+import { gerarConteudo } from '../lib/gerarConteudo'
+import { supabase } from '../lib/supabase'
+import { useSession } from '../lib/useSession'
+import MarkdownSimples from './MarkdownSimples'
 import {
   avisos,
   decisoesPendentes,
@@ -17,16 +21,42 @@ export default function Curso() {
   const [tema, setTema] = useState('__livre__')
   const [formato, setFormato] = useState<Formato>('aula')
   const [prompt, setPrompt] = useState('')
-  const [copiado, setCopiado] = useState(false)
+  const [copiado, setCopiado] = useState<'' | 'prompt' | 'conteudo'>('')
+  const [carregando, setCarregando] = useState(false)
+  const [conteudo, setConteudo] = useState('')
+  const [aviso, setAviso] = useState('')
+  const [erro, setErro] = useState('')
+  const [restantes, setRestantes] = useState<number | null>(null)
+  const { session } = useSession()
   const materia = materias.find((m) => m.id === mat)!
 
-  function gerar() {
+  async function gerar() {
     setPrompt(montarPrompt(materia, tema, formato))
-    setCopiado(false)
+    setCopiado('')
+    setErro('')
+    setAviso('')
+    // Sem login (ou sem Supabase): mostra só o prompt, como antes.
+    if (!supabase || !session) {
+      setConteudo('')
+      setAviso('Entre na sua conta (botão 👤 no topo) para gerar o conteúdo direto aqui. Por enquanto, use o prompt abaixo no Claude.')
+      return
+    }
+    setCarregando(true)
+    setConteudo('')
+    try {
+      const r = await gerarConteudo(mat, tema, formato)
+      setConteudo(r.conteudo)
+      setRestantes(r.restantes)
+      if (r.cortado) setAviso('O texto foi cortado por ser muito longo. Escolha um tema mais específico.')
+    } catch (e) {
+      setErro(e instanceof Error ? e.message : 'Não consegui gerar agora.')
+    } finally {
+      setCarregando(false)
+    }
   }
-  async function copiar() {
-    await navigator.clipboard.writeText(prompt)
-    setCopiado(true)
+  async function copiar(texto: string, qual: 'prompt' | 'conteudo') {
+    await navigator.clipboard.writeText(texto)
+    setCopiado(qual)
   }
 
   return (
@@ -69,18 +99,39 @@ export default function Curso() {
         </label>
         </div>
         <div className="palco-botao">
-          <BotaoSimbionte onClick={gerar}>Gerar conteúdo de estudo</BotaoSimbionte>
+          <BotaoSimbionte onClick={gerar} disabled={carregando}>{carregando ? 'Gerando…' : 'Gerar conteúdo de estudo'}</BotaoSimbionte>
         </div>
-        {prompt && (
-          <div className="prompt-saida">
-            <textarea readOnly value={prompt} aria-label="Prompt gerado" />
-            <div className="prompt-acoes">
-              <button className="btn" onClick={copiar}>{copiado ? '✅ Copiado!' : 'Copiar prompt'}</button>
-              <a className="btn" target="_blank" rel="noreferrer" href={`https://claude.ai/new?q=${encodeURIComponent(prompt)}`}>Abrir no Claude</a>
+        <div className="palco-saida" aria-live="polite">
+          {carregando && <p className="gerando">Gerando seu conteúdo… leva uns 30 a 60 segundos.</p>}
+          {erro && <p className="erro-msg">{erro}</p>}
+          {aviso && <p className="pequeno muted">{aviso}</p>}
+          {conteudo && (
+            <div className="conteudo-gerado">
+              <MarkdownSimples texto={conteudo} />
+              <div className="prompt-acoes">
+                <button className="btn" onClick={() => copiar(conteudo, 'conteudo')}>
+                  {copiado === 'conteudo' ? '✅ Copiado!' : 'Copiar conteúdo'}
+                </button>
+              </div>
+              <p className="pequeno muted">
+                Gerado por IA a partir de fontes públicas. Confira com o texto oficial antes de usar ou publicar.
+                {restantes !== null && ` Restam ${restantes} gerações hoje.`}
+              </p>
             </div>
-            <p className="pequeno">O Claude abre com o prompt já preenchido. Revise o resultado com a fonte oficial antes de publicar.</p>
-          </div>
-        )}
+          )}
+          {prompt && (
+            <details className="prompt-saida">
+              <summary>Ver o prompt (para usar direto no Claude)</summary>
+              <textarea readOnly value={prompt} aria-label="Prompt gerado" />
+              <div className="prompt-acoes">
+                <button className="btn" onClick={() => copiar(prompt, 'prompt')}>
+                  {copiado === 'prompt' ? '✅ Copiado!' : 'Copiar prompt'}
+                </button>
+                <a className="btn" target="_blank" rel="noreferrer" href={`https://claude.ai/new?q=${encodeURIComponent(prompt)}`}>Abrir no Claude</a>
+              </div>
+            </details>
+          )}
+        </div>
       </div>
 
       <h3 className="titulo-secao">{metodoConteudo.titulo}</h3>
